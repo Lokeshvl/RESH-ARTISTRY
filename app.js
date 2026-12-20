@@ -3,19 +3,19 @@ const reelsData = [
     tag: '00:45 · SAREE PLEATING',
     title: 'Crisp Kanjeevaram Box-Fold',
     desc: 'Step-by-step pre-pleating and invisible pinning for 10-hour comfort.',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCv8zFkLJXqbG10roKYHaQDAIQwlOkFOviguQst0aGlhRLc3_FMBAYxPNdteHu8B2Uyz-Zx7BizkSoPh6JIrfcpawgOC8rRlysdgMcjVFSBetmTqy27tJNT5M0oHei5XlwQdn0iBKPZIK4BZ2xoC2BRrbM6jrGWzA99md_PTPOBxFlH8AFrJmjR_OrjS1P69YyaF7cFTJ9DyhbB75Iu2ZYudbUJI5DLrvJCFSp7DSAvQXjSuopkKDZdzqxUAak',
+    img: './assets/images/saree-pallu-pleat.jpg',
   },
   {
     tag: '00:52 · BRIDAL SIGNATURE',
     title: 'Muhurtham Morning Glow',
     desc: 'Dewy skin prep, temple jewelry placement, and fresh mogra floral styling.',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAxn1IZjFBGpmsIdc1MXFM-pomCSnFk5G8UeGoPZl5RqSEYMzFbFNtBbKFqFMbad6PCSQGBQ4KWtW48igHIENhHn-IcVI_-3lbgE_8uIF3eNtLaDAhrAulfKOV49VGkmQQvxfgBJ01JIJcv2pG32Zlg0rGkENyO1vQk1J8KSbOVAb2zFwcJnkrzyrxdRN5nnIsmXBR_i5AyiqjfjQFiXqdrJlhtv5_Nn6E9nbdNK-QL_Vncoeif7ktOawpz',
+    img: './assets/images/bridal-muhurtham.jpg',
   },
   {
     tag: '00:38 · SEMI-BRIDAL',
     title: 'Engagement Soft-Glam',
     desc: 'Luminous lilac-rose shimmer eyes paired with effortless textured waves.',
-    img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVLd9BhXT4RFNTEt1Kb_vuoqx-TIq85v46VqKX9Q8tFtPfWkGgz_VpStcUVT6E2FRNBTBYsihN-uco3TnCKltIjxxn_MmHFSu2kxIG4yLkqfG7uT0nmcHnuVmEuwUhYWzUFpK6VzQ6_k4mPDSN0plf0S2Co8KmlJLtz0_rSfCUp3LMWz5wRA-ataze1AVHTDXxZF3o_MMI2pPe2Xgh1hEZcg6Xdm0DKFm_0ELcW7anHqTJ9x42XcLxTw',
+    img: './assets/images/engagement-soft-glam.jpg',
   },
 ];
 
@@ -41,12 +41,12 @@ function switchServiceTab(tier) {
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
     btn.setAttribute('tabindex', active ? '0' : '-1');
     if (active) {
-      btn.classList.add('bg-light-primary', 'text-light-on-primary');
-      btn.classList.remove('text-light-on-surface-variant', 'hover:bg-light-surface-container-high');
+      btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+      btn.classList.remove('text-dark-on-surface-variant', 'hover:bg-[#153826]');
       panel.removeAttribute('hidden');
     } else {
-      btn.classList.remove('bg-light-primary', 'text-light-on-primary');
-      btn.classList.add('text-light-on-surface-variant', 'hover:bg-light-surface-container-high');
+      btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+      btn.classList.add('text-dark-on-surface-variant', 'hover:bg-[#153826]');
       panel.setAttribute('hidden', '');
     }
   });
@@ -63,11 +63,11 @@ function filterGallery(cat) {
   document.querySelectorAll('.gallery-filter').forEach((btn) => {
     const isSelected = btn.getAttribute('onclick').includes("'" + cat + "'");
     if (isSelected) {
-      btn.classList.add('bg-light-primary', 'text-light-on-primary');
-      btn.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+      btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+      btn.classList.remove('bg-[#153826]', 'text-dark-on-surface-variant');
     } else {
-      btn.classList.remove('bg-light-primary', 'text-light-on-primary');
-      btn.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+      btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+      btn.classList.add('bg-[#153826]', 'text-dark-on-surface-variant');
     }
   });
 }
@@ -98,3 +98,22 @@ document.addEventListener('keydown', (e) => {
     closeReelModal();
   }
 });
+
+// Scroll-reveal animations using IntersectionObserver
+const revealElements = document.querySelectorAll('.reveal-on-scroll');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+  revealElements.forEach((el) => el.classList.add('reveal-visible'));
+}
